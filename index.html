@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recruiter | Automate Your Hiring</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a', // Navy Blue
+                            primary: '#3b82f6', // Electric Blue
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(to right, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Glassmorphism effect for cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        /* Animation classes */
+        .view-section {
+            transition: opacity 0.5s ease-in-out;
+        }
+        .hidden-view {
+            display: none;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased">
+
+    <!-- ====================== VIEW 1: LANDING PAGE ====================== -->
+    <div id="landing-view" class="view-section">
+        
+        <!-- Navbar -->
+        <nav class="w-full py-6 px-6 md:px-12 flex justify-between items-center max-w-7xl mx-auto">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-primary rounded-lg flex items-center justify-center text-white font-bold shadow-lg">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-brand-dark">AI Recruiter<span class="text-brand-primary">.it</span></span>
+            </div>
+            <a href="#" class="hidden md:block text-sm font-semibold text-slate-500 hover:text-brand-primary transition">Login</a>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="relative pt-10 pb-20 lg:pt-20 lg:pb-28 overflow-hidden px-6">
+            <div class="max-w-7xl mx-auto lg:flex lg:items-center lg:gap-16">
+                
+                <!-- Left: Copy -->
+                <div class="lg:w-1/2 text-center lg:text-left z-10 mb-12 lg:mb-0">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-brand-primary text-xs font-bold uppercase tracking-wide mb-6">
+                        <i class="fa-solid fa-bolt mr-2"></i> The 2025 Hiring Playbook
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+                        Stop Reading Resumes. <br>
+                        <span class="gradient-text">Start Hiring.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Recruitment is broken. You spend 80% of your time on admin and 20% on humans. 
+                        <br><br>
+                        Download the free <strong>Boolean & Bots Cheat Sheet</strong> and learn how to automate sourcing, screening, and scheduling in 24 hours.
+                    </p>
+                    
+                    <!-- Signup Form Container -->
+                    <div class="glass-card p-2 rounded-xl shadow-xl border border-slate-100 max-w-md mx-auto lg:mx-0">
+                        <!-- 
+                             NOTE: To connect this to a real email tool later (like Mailchimp/Systeme), 
+                             you will replace this <form> tag with their embed code. 
+                        -->
+                        <form id="signup-form" onsubmit="handleSignup(event)" class="flex flex-col sm:flex-row gap-2">
+                            <input type="email" required placeholder="Enter your work email..." class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-blue-100 outline-none transition text-sm">
+                            <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-brand-primary hover:bg-blue-600 text-white font-bold rounded-lg shadow-lg shadow-blue-500/30 transition transform hover:-translate-y-0.5 whitespace-nowrap">
+                                Get the Guide
+                            </button>
+                        </form>
+                        <p class="text-xs text-slate-400 mt-2 text-center sm:text-left px-2">
+                            <i class="fa-solid fa-lock mr-1"></i> 100% Free. Unsubscribe anytime.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Visual Mockup -->
+                <div class="lg:w-1/2 relative z-10">
+                    <!-- Decorative Blob -->
+                    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-blue-100 rounded-full blur-3xl opacity-50"></div>
+                    
+                    <!-- The "Cheat Sheet" Card Mockup -->
+                    <div class="relative bg-white rounded-2xl shadow-2xl border border-slate-100 p-6 md:p-8 transform rotate-2 hover:rotate-0 transition duration-500">
+                        <div class="flex items-center justify-between mb-6 border-b border-slate-100 pb-4">
+                            <div class="flex gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                            </div>
+                            <div class="text-xs font-mono text-slate-400">Cheat_Sheet_v1.pdf</div>
+                        </div>
+                        
+                        <!-- Mock Content Items -->
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-primary flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-sm">The "Hidden Talent" String</h3>
+                                    <p class="text-xs text-slate-500 mt-1 font-mono bg-slate-50 p-2 rounded border border-slate-100">("open to work" OR "seeking") AND "Java"...</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-sm">JD Generator Prompt</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Create bias-free descriptions in 60 seconds.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-green-50 text-green-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-sm">Anti-Ghosting Template</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Automated outreach that actually gets replies.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
+                            <div class="flex -space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-slate-200 border-2 border-white flex items-center justify-center text-xs text-slate-500">JD</div>
+                                <div class="w-8 h-8 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center text-xs text-slate-500">AS</div>
+                                <div class="w-8 h-8 rounded-full bg-slate-400 border-2 border-white flex items-center justify-center text-xs text-slate-500">MR</div>
+                            </div>
+                            <div class="text-xs font-semibold text-slate-500">Downloaded by 1,200+ Recruiters</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Pain Points Section -->
+        <section class="bg-white py-16 border-t border-slate-100">
+            <div class="max-w-7xl mx-auto px-6 md:px-12">
+                <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+                    <div class="p-6 rounded-xl bg-slate-50 border border-slate-100 hover:shadow-md transition">
+                        <div class="text-brand-primary text-2xl mb-4"><i class="fa-solid fa-clock"></i></div>
+                        <h3 class="font-bold text-lg mb-2">Drowning in Resumes?</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Stop manually screening hundreds of unqualified applicants. Learn how to let AI rank them for you.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-slate-50 border border-slate-100 hover:shadow-md transition">
+                        <div class="text-brand-primary text-2xl mb-4"><i class="fa-solid fa-calendar-check"></i></div>
+                        <h3 class="font-bold text-lg mb-2">Scheduling Nightmare?</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Eliminate the email ping-pong. Discover tools that negotiate times with hiring managers automatically.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-slate-50 border border-slate-100 hover:shadow-md transition">
+                        <div class="text-brand-primary text-2xl mb-4"><i class="fa-solid fa-ghost"></i></div>
+                        <h3 class="font-bold text-lg mb-2">Ghosting Candidates?</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Automate your rejection and feedback loops so you never leave a candidate hanging again.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-slate-50 py-10 border-t border-slate-200 text-center">
+            <p class="text-slate-500 text-sm mb-4">© 2025 AI Recruiter. All rights reserved.</p>
+            <div class="flex justify-center gap-6 text-xs text-slate-400">
+                <a href="#" class="hover:text-slate-600">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-600">Terms of Service</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ====================== VIEW 2: THANK YOU (Simulated) ====================== -->
+    <div id="thank-you-view" class="view-section hidden-view min-h-screen bg-slate-50 flex items-center justify-center p-6">
+        <div class="max-w-2xl w-full bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+            <!-- Progress Bar -->
+            <div class="h-2 bg-slate-100 w-full">
+                <div class="h-full bg-green-500 w-1/2 rounded-r-full"></div>
+            </div>
+            
+            <div class="p-8 md:p-12 text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600 text-2xl animate-bounce">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">You're In!</h2>
+                <p class="text-slate-600 text-lg mb-8">
+                    The <strong>Boolean & Bots Cheat Sheet</strong> is on its way to your inbox. <br>It should arrive in about 5 minutes.
+                </p>
+
+                <!-- The Upsell Box -->
+                <div class="bg-blue-50 border border-blue-100 rounded-xl p-6 md:p-8 text-left">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-brand-primary text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Early Access</span>
+                        <span class="text-slate-400 text-sm line-through">$297 Value</span>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">Want to install this system in your business?</h3>
+                    <p class="text-slate-600 mb-6 text-sm">
+                        I am building the <strong>AI Recruiter Certification</strong>. A complete video course on how to build an AI Agent that sources candidates while you sleep.
+                    </p>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-slate-700">
+                            <i class="fa-solid fa-check text-green-500"></i> Build a 24/7 Sourcing Agent
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-700">
+                            <i class="fa-solid fa-check text-green-500"></i> Automate Interview Scheduling
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-700">
+                            <i class="fa-solid fa-check text-green-500"></i> Zero-Touch Candidate Screening
+                        </li>
+                    </ul>
+
+                    <button class="w-full py-4 bg-brand-dark hover:bg-slate-800 text-white font-bold rounded-lg shadow-lg transition flex items-center justify-center gap-2 group">
+                        <span>Join the Waitlist</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <p class="text-xs text-center text-slate-400 mt-3">Launch is coming Jan 2026. Spots are limited.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script to simulate the form submission -->
+    <script>
+        function handleSignup(e) {
+            e.preventDefault();
+            const landingView = document.getElementById('landing-view');
+            const thankYouView = document.getElementById('thank-you-view');
+            const btn = e.target.querySelector('button');
+            
+            // Simulate Loading
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Sending...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+
+            // Simulate Network Delay (1.5 seconds)
+            setTimeout(() => {
+                // Fade out Landing Page
+                landingView.style.opacity = '0';
+                
+                setTimeout(() => {
+                    landingView.classList.add('hidden-view');
+                    thankYouView.classList.remove('hidden-view');
+                    
+                    // Force reflow
+                    void thankYouView.offsetWidth;
+                    
+                    // Fade in Thank You Page
+                    thankYouView.style.opacity = '1';
+                }, 500);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
+
+
+
