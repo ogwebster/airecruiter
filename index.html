@@ -92,7 +92,7 @@
                              NOTE: To connect this to a real email tool later (like Mailchimp/Systeme), 
                              you will replace this <form> tag with their embed code. 
                         -->
-                        <form id="signup-form" onsubmit="handleSignup(event)" class="flex flex-col sm:flex-row gap-2">
+                        <form name="lead-magnet" method="POST" data-netlify="true" class="flex flex-col sm:flex-row gap-2">
                             <input type="email" required placeholder="Enter your work email..." class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-blue-100 outline-none transition text-sm">
                             <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-brand-primary hover:bg-blue-600 text-white font-bold rounded-lg shadow-lg shadow-blue-500/30 transition transform hover:-translate-y-0.5 whitespace-nowrap">
                                 Get the Guide
